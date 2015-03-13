@@ -108,77 +108,75 @@ Since I don't have much experience of using deal.II, I don't know for sure what 
 
 ![](https://sites.google.com/site/numlaboratory/files/rect_two_tri_geo.jpg?attredirects=0&d=1)
 
-Let material corresponding to the left triangle has coefficient 0.01, material of the right triangle - 100, and finally material of the rest of domain limited by rectangle - 1.
+Let material corresponding to the left triangle has coefficient 0.01, material of the right triangle has coefficient 100, and finally material of the rest of domain limited by rectangle has coefficient 1.
 
 Let the value of Dirichlet condition on the top boundary is equal to 1, and the Dirichlet value on bottom boundary is -1. Left and right boundaries are supposed to be the area of homogeneous Neumann condition.
 
 Triangular mesh built by Gmsh looks like that.
 
-[https://sites.google.com/site/numlaboratory/files/rect_two_tri_gmsh_sim.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/rect_two_tri_gmsh_sim.jpg?attredirects=0&d=1)
 
-After conversion of triangles into quadrangles using _tethex_, we have such a mesh.
+After conversion of triangles into quadrangles using _tethex_, we have the following mesh.
 
-[https://sites.google.com/site/numlaboratory/files/rect_two_tri_tethex_hex.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/rect_two_tri_tethex_hex.jpg?attredirects=0&d=1)
 
 Finally we solve the problem using deal.II and visualize the solution using Paraview.
 
-[https://sites.google.com/site/numlaboratory/files/rect_two_tri_tethex_para.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/rect_two_tri_tethex_para.jpg?attredirects=0&d=1)
 
-By the way Gmsh builds quadrilateral grids very well. In the earlier versions there was no ability to get fully quadrilateral mesh for complex geometry - only part of grid consisted from quadrangles, and there were triangles as well. But now Gmsh was significantly improved in this direction, and your mesh is completely quadrilateral, as you can see on the picture below.
+By the way, Gmsh builds quadrilateral grids very well. In the earlier versions there was no ability to get fully quadrilateral mesh for a complex geometry - only some parts of the grid consisted of the quadrangles, and there were triangles as well. But now Gmsh was significantly improved in this direction, and your mesh can be completely quadrilateral, as you can see on the picture below.
 
-[https://sites.google.com/site/numlaboratory/files/rect_two_tri_gmsh_hex.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/rect_two_tri_gmsh_hex.jpg?attredirects=0&d=1)
 
-Using quadrilateral mesh built by Gmsh is more preferable than grid converted by _tethex_, because Gmsh's triangulation is coarser. And you can effectively use deal.II for adaptive refinement. But there is one problem, when you try to work with such mesh in deal.II. For example, for triangulation above I got the exception during reading the mesh (note, that I used 7.2.0 version of deal.II):
+Using quadrilateral mesh built by Gmsh is more preferable than grid converted by _tethex_, because Gmsh's triangulation is coarser. And you can effectively use deal.II for adaptive refinement. But there is one problem when you try to work with such mesh in deal.II. For example, for the triangulation shown above I got the exception during the mesh reading procedure (note, that I used 7.2.0 version of deal.II):
 
-{{{
-An error occurred in line <650> of file </home/artemiev/deal.II/source/grid/grid_reordering.cc> in function
-    static void dealii::GridReordering<dim, spacedim>::invert_all_cells_of_negative_grid(const std::vector<dealii::Point<spacedim> >&, std::vector<dealii::CellData<dim> >&) [with int dim = 2, int spacedim = 2]
-The violated condition was: 
-    n_negative_cells==0 || n_negative_cells==cells.size()
-The name and call sequence of the exception was:
-    ExcInternalError()
-Additional Information: 
-(none)
-}}}
+        An error occurred in line <650> of file </home/artemiev/deal.II/source/grid/grid_reordering.cc> in function
+        static void dealii::GridReordering<dim, spacedim>::invert_all_cells_of_negative_grid(const std::vector<dealii::Point<spacedim> >&, std::vector<dealii::CellData<dim> >&) [with int dim = 2, int spacedim = 2]
+        The violated condition was: 
+            n_negative_cells==0 || n_negative_cells==cells.size()
+        The name and call sequence of the exception was:
+            ExcInternalError()
+        Additional Information: 
+        (none)
 
-What does this {{{ n_negative_cells==0 || n_negative_cells==cells.size() }}} mean? It means that for deal.II the order of vertices numbers is very important, and deal.II checks that all cells are numbered clockwise or counter-clockwise - but without mixing. So even having good quadrilateral mesh from Gmsh there is no confidence, that deal.II will work with it. *Update* This bug had to be fixed in 2.8.0 version of Gmsh.
+What does this `n_negative_cells==0 || n_negative_cells==cells.size()` mean? It means that for deal.II the order of vertices numbers is very important, and deal.II checks that all cells are numbered clockwise or counter-clockwise - but without mixing. So even having good quadrilateral mesh from Gmsh there is no confidence, that deal.II will work with it. **Update** This bug had to be fixed in 2.8.0 version of Gmsh.
 
-Therefore the idea of changing the order of vertices inside _tethex_ rose and was implemented in 0.0.2 version. From Gmsh's point of view you won't see any changes - the mesh will be the same. But for several quadrangles the order of vertices numbers was changed - and it permits to use such mesh in deal.II. Here is the result of solving the same task on the mesh presented above.
+Therefore the idea of changing the order of vertices inside _tethex_ rose and was implemented in 0.0.2 version. From Gmsh's point of view you won't see any changes - the mesh will be the same. But for several quadrangles the order of vertices numbers was changed - and it allows to use such mesh in deal.II. Here is the result of solving the same task on the mesh presented above.
 
-[https://sites.google.com/site/numlaboratory/files/rect_two_tri_gmsh_para.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/rect_two_tri_gmsh_para.jpg?attredirects=0&d=1)
 
-== 3D ==
+## 3D
 
-We start saying that Gmsh cannot produce hexahedral grids for more or less complex models. There is possibility to build parallelepipedal grids for trivial geometry though.
+We start by saying that Gmsh cannot produce hexahedral grids for more or less complex models. There is some possibility to build parallelepipedal grids for trivial geometry though.
 
-So lets consider the following model - a sloped cylinder inside a cube.
+So, lets consider the following model - a sloped cylinder inside a cube.
 
-[https://sites.google.com/site/numlaboratory/files/cylinder_slope_geo_front.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/cylinder_slope_geo_front.jpg?attredirects=0&d=1)
 
-The view from other angle.
+The view from another angle.
 
-[https://sites.google.com/site/numlaboratory/files/cylinder_slope_geo.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/cylinder_slope_geo.jpg?attredirects=0&d=1)
 
-We build the tetrahedral mesh using Gmsh. That's how cylindrical inclusion looks
+We build the tetrahedral mesh using Gmsh. That's how the cylindrical inclusion looks like
 
-[https://sites.google.com/site/numlaboratory/files/cylinder_slope_gmsh_sim_cyl.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/cylinder_slope_gmsh_sim_cyl.jpg?attredirects=0&d=1)
 
-This is a cut of the mesh inside the cylinder by plane going through the center of domain (option {{{Keep whole elements}}} is ON).
+This is a cut of the mesh inside the cylinder by plane going through the center of domain (option `Keep whole elements` is ON).
 
-[https://sites.google.com/site/numlaboratory/files/cylinder_slope_gmsh_sim_cyl_cut.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/cylinder_slope_gmsh_sim_cyl_cut.jpg?attredirects=0&d=1)
 
-And this is a cut of mesh of the rest of domain by the same plane.
+And this is a cut of the mesh of the rest of domain by the same plane.
 
-[https://sites.google.com/site/numlaboratory/files/cylinder_slope_gmsh_sim_main_cut.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/cylinder_slope_gmsh_sim_main_cut.jpg?attredirects=0&d=1)
 
 Then we use _tethex_ to convert tetrahedra into hexahedra, and boundary triangles into qudrangles. What we have is
 
-[https://sites.google.com/site/numlaboratory/files/cylinder_slope_tethex_cyl.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/cylinder_slope_tethex_cyl.jpg?attredirects=0&d=1)
 
-[https://sites.google.com/site/numlaboratory/files/cylinder_slope_tethex_cyl_cut.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/cylinder_slope_tethex_cyl_cut.jpg?attredirects=0&d=1)
 
-[https://sites.google.com/site/numlaboratory/files/cylinder_slope_tethex_main_cut.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/cylinder_slope_tethex_main_cut.jpg?attredirects=0&d=1)
 
-Now we solve the same problem as in 2D case. We have 2 domains, so let material of cylinder has coefficient 0.01, and material of the rest of domain - 1. Dirichlet boundary condition: the solution on the top face is supposed to be equal to 1, on bottom face = -1. Other sides of the cube are the domains where homogeneous Neumann boundary condition is held. We solve the problem using deal.II, and visualize the solution using Paraview.
+Now we solve the same problem as in 2D case. We have 2 domains, and let the material of the cylinder has coefficient 0.01, and the material of the rest of the domain has coeffient 1. Dirichlet boundary condition: the solution on the top face is supposed to be equal to 1, on the bottom face = -1. Other sides of the cube are the domains where homogeneous Neumann boundary condition is held. We solve the problem using deal.II, and visualize the solution using Paraview.
 
-[https://sites.google.com/site/numlaboratory/files/cylinder_slope_tethex_para.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/cylinder_slope_tethex_para.jpg?attredirects=0&d=1)
