@@ -1,6 +1,6 @@
-= Hello =
+# Hello
 
-Thanks for an interest in the _tethex_ project. It may be useful if you need to convert tetrahedral (triangular) finite element (FE) mesh into hexahedral (quadrilateral) one. It might be especially helpful if you use the mesh for computations with [http://www.dealii.org/ deal.II].
+Thanks for an interest in the _tethex_ project. It may be useful if you need to convert tetrahedral (triangular) finite element (FE) mesh into hexahedral (quadrilateral) one. It might be especially helpful if you use the mesh for computations with [deal.II](http://www.dealii.org/).
 
 Nevertheless, you probably don't need to use _tethex_ if you use [http://geuz.org/gmsh/ Gmsh] to generate FE-mesh and you have an access to a file where geometry is described (it is usually .geo file).
 
