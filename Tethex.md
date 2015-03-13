@@ -32,7 +32,7 @@ The second option (`DELETE_SIMPLICES`) is used to allow the program to delete si
 
 How-to-build instruction:
 
-1. Download the latest sources from [https://code.google.com/p/tethex/downloads/list here]
+1. Download the latest sources
 1. Unpack the archive
 
         $ tar -xf tethex-x.y.z-Source.tar.gz
@@ -61,55 +61,52 @@ To change the default values of the options, you can use `ccmake` or define the 
         $ cmake .. -DTESTING=ON -DDELETE_SIMPLICES=OFF -DCMAKE_BUILD_TYPE=Release
 
 
-= Using the project =
+# Using the project
 
-After building of the project you'll have an executable file {{{tethex}}}. To convert Gmsh's simplicial grid to Gmsh's brick grid, you need to point _tethex_ to the input and output mesh files
-{{{
-$ ./tethex input.msh output.msh
-}}}
+After building of the project you'll have an executable file `tethex`. To convert a Gmsh's simplicial grid to a Gmsh's brick grid, you need to point _tethex_ to the input and output mesh files
+
+        $ ./tethex input.msh output.msh
 
 In this case you'll see some output information like that:
 
-{{{
-Reading input.msh file...
-Reading input.msh file is done
+        Reading input.msh file...
+        Reading input.msh file is done
 
-vertices    : 1806
-edges       : 0
-lines       : 0
-triangles   : 392
-faces       : 0
-tetrahedra  : 9125
-quadrangles : 0
-hexahedra   : 0
+        vertices    : 1806
+        edges       : 0
+        lines       : 0
+        triangles   : 392
+        faces       : 0
+        tetrahedra  : 9125
+        quadrangles : 0
+        hexahedra   : 0
 
-Converting simplices to bricks...
-Converting simplices to bricks is done
+        Converting simplices to bricks...
+        Converting simplices to bricks is done
 
-vertices    : 41287
-edges       : 0
-lines       : 0
-triangles   : 0
-faces       : 0
-tetrahedra  : 0
-quadrangles : 1176
-hexahedra   : 36500
+        vertices    : 41287
+        edges       : 0
+        lines       : 0
+        triangles   : 0
+        faces       : 0
+        tetrahedra  : 0
+        quadrangles : 1176
+        hexahedra   : 36500
 
-Writing output.msh file...
-Writing output.msh file is done
-}}}
+        Writing output.msh file...
+        Writing output.msh file is done
 
-Note that pointing to the output file is optional. If you omit it, _tethex_ will write the resulting mesh in file named like the input one but with {{{_hex}}} before extension. For example, if the input mesh file is {{{input.msh}}}, the resulting file will be named {{{input_hex.msh}}}.
+Note that pointing to the output file is optional. If you omit it, _tethex_ will write the resulting mesh in file named like the input one but with `_hex` before extension. For example, if the input mesh file is `input.msh`, the resulting file will be named `input_hex.msh`.
 
-= Results =
+# Results
 
-There are some pictures of results of using Gmsh, tethex, deal.II, and [http://www.paraview.org/ Paraview] for solving simple problem - Laplace equation with constant-wise coefficient and non homogeneous Dirichlet and homogeneous Neumann boundary conditions.
+There are some pictures of results of using Gmsh, tethex, deal.II, and [ParaView](http://www.paraview.org/) for solution of a simple problem - Laplace equation with a constant-wise coefficient and non homogeneous Dirichlet and homogeneous Neumann boundary conditions.
 
-== 2D ==
+## 2D
 
-Since I have no long experience of using deal.II, I don't know for sure what geometry exactly deal.II can't mesh, but I think that it can't treat the following domain.
+Since I don't have much experience of using deal.II, I don't know for sure what geometry exactly deal.II can't mesh, but I think that it can't treat the following domain.
 
-[https://sites.google.com/site/numlaboratory/files/rect_two_tri_geo.jpg?attredirects=0&d=1]
+![](https://sites.google.com/site/numlaboratory/files/rect_two_tri_geo.jpg?attredirects=0&d=1)
 
 Let material corresponding to the left triangle has coefficient 0.01, material of the right triangle - 100, and finally material of the rest of domain limited by rectangle - 1.
 
