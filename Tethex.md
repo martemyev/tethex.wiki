@@ -38,22 +38,23 @@ How-to-build instruction:
     $ tar -xf tethex-x.y.z-Source.tar.gz
 
   3. Create a 'build' directory
+
     $ cd tethex-x.y.z-Source
     $ mkdir build
     $ cd build
+
   4. Launch cmake
-`
-$ cmake ..
-`
+
+      $ cmake ..
+
   5. Now just make
-`
-$ make
-`
+
+      $ make
 
 If `doxygen` is available on your system, you can build the comments-based documentation.
-`
-$ make doc
-`
+
+      $ make doc
+
 
 To change the default values of the options, you can use `ccmake` or define the options in command line
 `
