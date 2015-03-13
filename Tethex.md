@@ -20,47 +20,47 @@ The project is quite small. It's designed to be cross-platform, though it has be
 
 The main files are `tethex.h` and `tethex.cpp`. One can just include these files into their code to use all capabilities of _tethex_ (frankly speaking, `tethex.cpp` includes `config.h`, but the latter contains just several definitions initialized during configuration, and they could be easily copied into `tethex.h`).
 
-{{{main.cpp}}} just needs to build an executable file. And finally {{{testing.h}}} needs for testing purposes, and {{{doxyfile}}} - to generate comments-based documentation.
+`main.cpp` is just needed to build an executable file. Finally, `testing.h` is needed for testing purposes, and `doxyfile` - to generate comments-based documentation.
 
-= How to build the project =
+# How to build the project
 
-It's quite simple using CMake. There are two options: TESTING (OFF by default), and DELETE_SIMPLICES (ON by default).
+It's quite simple using CMake. There are two options: `TESTING` (OFF by default), and `DELETE_SIMPLICES` (ON by default).
 
-First option (TESTING) is responsible for launching testing procedures before actual conversion. Testing procedures take just a couple of ticks, so you don't have to worry about lack of speed, even if you build the project with testing features. Testing procedures are based on Google Test framework, so to run tests you'll need necessary headers and {{{gtest}}} library.
+First option (`TESTING`) is responsible for launching testing procedures before actual conversion. Testing procedures take just a couple of ticks, so you don't have to worry about lack of speed, even if you build the project with testing features. Testing procedures are based on [Google Test framework](https://code.google.com/p/googletest/), so to run tests you'll need necessary headers and `gtest` library.
 
-The second option (DELETE_SIMPLICES) is used to allow the program to delete simplices (tetrahedra and triangles) after conversion. The resulting file will contain all mesh elements, and simplices as well, if you don't delete them. Moreover when we delete simplices, we clear the unused memory as soon as possible. Therefore there is no rational reason to change this option.
+The second option (`DELETE_SIMPLICES`) is used to allow the program to delete simplices (tetrahedra and triangles) after conversion. The resulting file will contain all mesh elements, and simplices as well, if you don't delete them. Moreover when we delete simplices, we clear the unused memory as soon as possible. Therefore there is no rational reason to change this option.
 
 How-to-build instruction:
 
-  # Download the latest sources from [https://code.google.com/p/tethex/downloads/list here]
-  # Unpack the archive
-{{{
+  1. Download the latest sources from [https://code.google.com/p/tethex/downloads/list here]
+  2. Unpack the archive
+`
 $ tar -xf tethex-x.y.z-Source.tar.gz
-}}}
-  # Create 'build' directory
-{{{
+`
+  3. Create a 'build' directory
+`
 $ cd tethex-x.y.z-Source
 $ mkdir build
 $ cd build
-}}}
-  # Launch cmake
-{{{
+`
+  4. Launch cmake
+`
 $ cmake ..
-}}}
-  # Now just make
-{{{
+`
+  5. Now just make
+`
 $ make
-}}}
+`
 
-If doxygen is available on your system, you can build the comments-based documentation.
-{{{
+If `doxygen` is available on your system, you can build the comments-based documentation.
+`
 $ make doc
-}}}
+`
 
-To change default values of the options, you can use 'ccmake' or define the options in command line
-{{{
+To change the default values of the options, you can use `ccmake` or define the options in command line
+`
 $ cmake .. -DTESTING=ON -DDELETE_SIMPLICES=OFF -DCMAKE_BUILD_TYPE=Release
-}}}
+`
 
 = Using the project =
 
