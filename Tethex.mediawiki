@@ -1,4 +1,4 @@
-= Hello =
+# Hello
 
 Thanks for an interest in the _tethex_ project. It may be useful if you need to convert tetrahedral (triangular) finite element (FE) mesh into hexahedral (quadrilateral) one. It might be especially helpful if you use the mesh for computations with [http://www.dealii.org/ deal.II].
 
