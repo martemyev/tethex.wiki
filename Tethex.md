@@ -4,7 +4,7 @@ Thanks for an interest in the _tethex_ project. It may be useful if you need to 
 
 Nevertheless, you probably don't need to use _tethex_ if you use [Gmsh](http://geuz.org/gmsh/) to generate FE-mesh and you have an access to a file where geometry is described (it is usually .geo file).
 
-Gmsh has a lot of options. There is a mesh option called [Mesh.SubdivisionAlgorithm](http://geuz.org/gmsh/doc/texinfo/gmsh.html#index-Mesh_002eSubdivisionAlgorithm-914) among them that allows to get exactly the same hexahedral (quadrilateral) mesh as _tethex_ does. Although there were some problems with vertices order which resulted in errors when such meshes were read by deal.II function, these problems were observed very rarely and they had to be fixed in new 2.8.0 version. Using Gmsh is even preferable, because it takes into account the geometry of the model, and you will have better approximation of curved surfaces and lines by hexahedral (quadrilateral) elements.
+Gmsh has a lot of options. There is a mesh option called Mesh.SubdivisionAlgorithm (look for it [here](http://geuz.org/gmsh/doc/texinfo/gmsh.html#Mesh-options-list)) among them that allows to get exactly the same hexahedral (quadrilateral) mesh as _tethex_ does. Although there were some problems with vertices order which resulted in errors when such meshes were read by deal.II function, these problems were observed very rarely and they had to be fixed in new 2.8.0 version. Using Gmsh is even preferable, because it takes into account the geometry of the model, and you will have better approximation of curved surfaces and lines by hexahedral (quadrilateral) elements.
 
 If you are still interested in _tethex_, here is some information about it.
 
@@ -12,7 +12,7 @@ If you are still interested in _tethex_, here is some information about it.
 
 Recently I was very interested in using [deal.II](http://www.dealii.org/) in my work, but the main obstacle to use it was deal.II inability to work with simplicial meshes. Because of working on models with complex geometry I use tetrahedral grids for computations. There are many packages yielding good simplicial grids, but my favourite one is [Gmsh](http://geuz.org/gmsh/). So the idea was to use Gmsh's triangulation in deal.II computations.
 
-Fortunately, I was not the first who thought about it. I found [this work](http://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&ved=0CEgQFjAC&url=http%3A%2F%2Fwolfgang.math.tamu.edu%2Fsvn%2Fpublic%2Fdeal.II%2Fbranches%2FMATH676%2F2008%2Fdeal.II%2Fexamples%2Fthompson%2Ffinal_presentation.pdf&ei=SuN4UaOMIaiD4ASxuIDIBQ&usg=AFQjCNFRAPUSHpxAu2MwzjOJ9xnncX4aGw&sig2=1AQ0JDHwh4cTE5AoLfyGdA&bvm=bv.45645796,d.bGE) (*Update Dec 2013* sorry, the link doesn't work anymore), describing an attempt to implement such Gmsh-deal.II interface. Unfortunately, as one of the deal.II authors said [here](http://scicomp.stackexchange.com/questions/5345/fem-library-with-support-of-simplex-elements), this interface "never got finished". That was the reason to write a converter between Gmsh's mesh and mesh that could be understood by deal.II. Thanks to Graham Carey's paper "Hexing the Tet" there wasn't difficult to realize how to divide tetrahedra in hexahedra.
+Fortunately, I was not the first who thought about it. I found [this work](http://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&ved=0CEgQFjAC&url=http%3A%2F%2Fwolfgang.math.tamu.edu%2Fsvn%2Fpublic%2Fdeal.II%2Fbranches%2FMATH676%2F2008%2Fdeal.II%2Fexamples%2Fthompson%2Ffinal_presentation.pdf&ei=SuN4UaOMIaiD4ASxuIDIBQ&usg=AFQjCNFRAPUSHpxAu2MwzjOJ9xnncX4aGw&sig2=1AQ0JDHwh4cTE5AoLfyGdA&bvm=bv.45645796,d.bGE) (**Update Dec 2013** sorry, the link doesn't work anymore), describing an attempt to implement such Gmsh-deal.II interface. Unfortunately, as one of the deal.II authors said [here](http://scicomp.stackexchange.com/questions/5345/fem-library-with-support-of-simplex-elements), this interface "never got finished". That was the reason to write a converter between Gmsh's mesh and mesh that could be understood by deal.II. Thanks to Graham Carey's paper "Hexing the Tet" there wasn't difficult to realize how to divide tetrahedra in hexahedra.
 
 # Structure of the project
 
@@ -34,15 +34,11 @@ How-to-build instruction:
 
   1. Download the latest sources from [https://code.google.com/p/tethex/downloads/list here]
   2. Unpack the archive
-`
-$ tar -xf tethex-x.y.z-Source.tar.gz
-`
+    $ tar -xf tethex-x.y.z-Source.tar.gz
   3. Create a 'build' directory
-`
-$ cd tethex-x.y.z-Source
-$ mkdir build
-$ cd build
-`
+    $ cd tethex-x.y.z-Source
+    $ mkdir build
+    $ cd build
   4. Launch cmake
 `
 $ cmake ..
