@@ -35,7 +35,7 @@ How-to-build instruction:
 1. Download the latest sources from [https://code.google.com/p/tethex/downloads/list here]
 1. Unpack the archive
 
-    $ tar -xf tethex-x.y.z-Source.tar.gz
+    `$ tar -xf tethex-x.y.z-Source.tar.gz`
 
 1. Create a 'build' directory
 
