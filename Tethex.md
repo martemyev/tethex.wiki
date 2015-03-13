@@ -35,31 +35,31 @@ How-to-build instruction:
 1. Download the latest sources from [https://code.google.com/p/tethex/downloads/list here]
 1. Unpack the archive
 
-    `$ tar -xf tethex-x.y.z-Source.tar.gz`
+        $ tar -xf tethex-x.y.z-Source.tar.gz
 
 1. Create a 'build' directory
 
-    $ cd tethex-x.y.z-Source
-    $ mkdir build
-    $ cd build
+        $ cd tethex-x.y.z-Source
+        $ mkdir build
+        $ cd build
 
 1. Launch cmake
 
-      $ cmake ..
+        $ cmake ..
 
 1. Now just make
 
-      $ make
+        $ make
 
 If `doxygen` is available on your system, you can build the comments-based documentation.
 
-      $ make doc
+        $ make doc
 
 
 To change the default values of the options, you can use `ccmake` or define the options in command line
-`
-$ cmake .. -DTESTING=ON -DDELETE_SIMPLICES=OFF -DCMAKE_BUILD_TYPE=Release
-`
+
+        $ cmake .. -DTESTING=ON -DDELETE_SIMPLICES=OFF -DCMAKE_BUILD_TYPE=Release
+
 
 = Using the project =
 
