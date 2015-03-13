@@ -2,23 +2,23 @@
 
 Thanks for an interest in the _tethex_ project. It may be useful if you need to convert tetrahedral (triangular) finite element (FE) mesh into hexahedral (quadrilateral) one. It might be especially helpful if you use the mesh for computations with [deal.II](http://www.dealii.org/).
 
-Nevertheless, you probably don't need to use _tethex_ if you use [http://geuz.org/gmsh/ Gmsh] to generate FE-mesh and you have an access to a file where geometry is described (it is usually .geo file).
+Nevertheless, you probably don't need to use _tethex_ if you use [Gmsh](http://geuz.org/gmsh/) to generate FE-mesh and you have an access to a file where geometry is described (it is usually .geo file).
 
-Gmsh has a lot of options. There is a mesh option [http://geuz.org/gmsh/doc/texinfo/gmsh.html#index-Mesh_002eSubdivisionAlgorithm-914 Mesh.SubdivisionAlgorithm] among them that allows to get exactly the same hexahedral (quadrilateral) mesh as _tethex_ does. Although there were some problems with vertices order which resulted in errors when such meshes were read by deal.II function, these problems were observed very rarely and they had to be fixed in new 2.8.0 version. Using Gmsh is even preferable, because it takes into account the geometry of the model, and you will have better approximation of curved surfaces and lines by hexahedral (quadrilateral) elements.
+Gmsh has a lot of options. There is a mesh option called [Mesh.SubdivisionAlgorithm](http://geuz.org/gmsh/doc/texinfo/gmsh.html#index-Mesh_002eSubdivisionAlgorithm-914) among them that allows to get exactly the same hexahedral (quadrilateral) mesh as _tethex_ does. Although there were some problems with vertices order which resulted in errors when such meshes were read by deal.II function, these problems were observed very rarely and they had to be fixed in new 2.8.0 version. Using Gmsh is even preferable, because it takes into account the geometry of the model, and you will have better approximation of curved surfaces and lines by hexahedral (quadrilateral) elements.
 
 If you are still interested in _tethex_, here is some information about it.
 
-= Introduction =
+# Introduction
 
-Recently I was very interested in using [http://www.dealii.org/ deal.II] in my work, but the main obstacle to use it was deal.II inability to work with simplicial meshes. Because of working on models with complex geometry I use tetrahedral grids for computations. There are many packages yielding good simplicial grids, but my favourite one is [http://geuz.org/gmsh/ Gmsh]. So the idea was to use Gmsh's triangulation in deal.II computations.
+Recently I was very interested in using [deal.II](http://www.dealii.org/) in my work, but the main obstacle to use it was deal.II inability to work with simplicial meshes. Because of working on models with complex geometry I use tetrahedral grids for computations. There are many packages yielding good simplicial grids, but my favourite one is [Gmsh](http://geuz.org/gmsh/). So the idea was to use Gmsh's triangulation in deal.II computations.
 
-Fortunately, I was not the first who thought about it. I found [http://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&ved=0CEgQFjAC&url=http%3A%2F%2Fwolfgang.math.tamu.edu%2Fsvn%2Fpublic%2Fdeal.II%2Fbranches%2FMATH676%2F2008%2Fdeal.II%2Fexamples%2Fthompson%2Ffinal_presentation.pdf&ei=SuN4UaOMIaiD4ASxuIDIBQ&usg=AFQjCNFRAPUSHpxAu2MwzjOJ9xnncX4aGw&sig2=1AQ0JDHwh4cTE5AoLfyGdA&bvm=bv.45645796,d.bGE this work] (*Update Dec 2013* sorry, the link doesn't work anymore), describing an attempt to implement such Gmsh-deal.II interface. Unfortunately, as one of the deal.II authors said [http://scicomp.stackexchange.com/questions/5345/fem-library-with-support-of-simplex-elements here], this interface "never got finished". That was the reason to write a converter between Gmsh's mesh and mesh that could be understood by deal.II. Thanks to Graham Carey's paper "Hexing the Tet" there wasn't difficult to realize how to divide tetrahedra in hexahedra.
+Fortunately, I was not the first who thought about it. I found [this work](http://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=3&cad=rja&ved=0CEgQFjAC&url=http%3A%2F%2Fwolfgang.math.tamu.edu%2Fsvn%2Fpublic%2Fdeal.II%2Fbranches%2FMATH676%2F2008%2Fdeal.II%2Fexamples%2Fthompson%2Ffinal_presentation.pdf&ei=SuN4UaOMIaiD4ASxuIDIBQ&usg=AFQjCNFRAPUSHpxAu2MwzjOJ9xnncX4aGw&sig2=1AQ0JDHwh4cTE5AoLfyGdA&bvm=bv.45645796,d.bGE) (*Update Dec 2013* sorry, the link doesn't work anymore), describing an attempt to implement such Gmsh-deal.II interface. Unfortunately, as one of the deal.II authors said [here](http://scicomp.stackexchange.com/questions/5345/fem-library-with-support-of-simplex-elements), this interface "never got finished". That was the reason to write a converter between Gmsh's mesh and mesh that could be understood by deal.II. Thanks to Graham Carey's paper "Hexing the Tet" there wasn't difficult to realize how to divide tetrahedra in hexahedra.
 
-= Structure of the project =
+# Structure of the project
 
-The project is quite small. It's designed to be cross-platform, though it has been developing under Linux. To configure the project [http://www.cmake.org/ CMake] is used.
+The project is quite small. It's designed to be cross-platform, though it has been developed under Linux. To configure the project [CMake](http://www.cmake.org/) is used.
 
-The main files are {{{tethex.h}}} and {{{tethex.cpp}}}. One can just include these files into their code to use all capabilities of _tethex_ (frankly speaking, {{{tethex.cpp}}} includes {{{config.h}}}, but the latter contains just several definitions initialized during configuration, and they could be easily copied into {{{tethex.h}}}).
+The main files are `tethex.h` and `tethex.cpp`. One can just include these files into their code to use all capabilities of _tethex_ (frankly speaking, `tethex.cpp` includes `config.h`, but the latter contains just several definitions initialized during configuration, and they could be easily copied into `tethex.h`).
 
 {{{main.cpp}}} just needs to build an executable file. And finally {{{testing.h}}} needs for testing purposes, and {{{doxyfile}}} - to generate comments-based documentation.
 
