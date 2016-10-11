@@ -32,27 +32,26 @@ The second option (`DELETE_SIMPLICES`) is used to allow the program to delete si
 
 How-to-build instruction:
 
-1. Get the latest sources with either
+1. Get the latest sources by either cloning
 
-         $ git clone https://github.com/martemyev/tethex.git
+        $ git clone https://github.com/martemyev/tethex.git
+        $ cd tethex
 
-    OR
+    OR downloading a release archive from http://github.com/martemyev/tethex/releases
 
-    1. Download a release archive from http://github.com/martemyev/tethex/releases
-    2. Untar the archive 
-            $ tar -xf tethex-x.y.z.tar.gz
+        $ tar -xf tethex-x.y.z.tar.gz
+        $ cd tethex-x.y.z
 
 1. Create a 'build' directory
 
-        $ cd tethex-x.y.z-Source
         $ mkdir build
         $ cd build
 
-1. Launch cmake
+1. Configure
 
         $ cmake ..
 
-1. Now just make
+1. Build
 
         $ make
 
