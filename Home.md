@@ -34,12 +34,12 @@ How-to-build instruction:
 
 1. Get the latest sources with either
 
-        $ git clone https://github.com/martemyev/tethex.git
+    $ git clone https://github.com/martemyev/tethex.git
 
-OR
+    OR
 
-        1. Download a release archive from http://github.com/martemyev/tethex/releases
-        2. Untar the archive 
+    1. Download a release archive from http://github.com/martemyev/tethex/releases
+    2. Untar the archive 
         $ tar -xf tethex-x.y.z.tar.gz
 
 1. Create a 'build' directory
